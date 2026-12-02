@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f766e">
+  <title>CarePlus | Tra cứu & Quản lý lịch hẹn</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="CarePlus trang chủ">
+        <span class="brand-mark">✚</span><span>Care<span class="brand-accent">Plus</span><small>CHĂM SÓC TẬN TÂM</small></span>
+      </a>
+      <nav class="main-nav">
+        <a href="index.html">Đặt lịch khám</a>
+        <a class="active" href="admin.html">Quản lý lịch hẹn</a>
+      </nav>
+      <a class="header-phone" href="index.html">← <span>Về trang đặt lịch</span></a>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container">
+      <section class="admin-hero">
+        <div>
+          <div class="section-kicker">CAREPLUS • ADMIN PORTAL</div>
+          <h1>Tra cứu & Quản lý lịch hẹn</h1>
+          <p>Theo dõi danh sách đăng ký, tìm kiếm lịch khám và cập nhật trạng thái nhanh chóng.</p>
+        </div>
+        <div class="admin-hero-icon" aria-hidden="true">▦</div>
+      </section>
+
+      <section class="admin-stats" aria-label="Thống kê lịch hẹn">
+        <article class="admin-stat">
+          <div class="admin-stat-top"><span>Tổng lịch hẹn</span><span class="admin-stat-icon">▤</span></div>
+          <strong id="totalCount">0</strong><small>Tất cả lịch đã lưu</small>
+        </article>
+        <article class="admin-stat">
+          <div class="admin-stat-top"><span>Chờ xác nhận</span><span class="admin-stat-icon wait">◷</span></div>
+          <strong id="pendingCount">0</strong><small>Đang chờ xử lý</small>
+        </article>
+        <article class="admin-stat">
+          <div class="admin-stat-top"><span>Đã xác nhận</span><span class="admin-stat-icon confirmed">✓</span></div>
+          <strong id="confirmedCount">0</strong><small>Lịch đã được xác nhận</small>
+        </article>
+        <article class="admin-stat">
+          <div class="admin-stat-top"><span>Đã hủy</span><span class="admin-stat-icon cancelled">×</span></div>
+          <strong id="cancelledCount">0</strong><small>Lịch đã hủy</small>
+        </article>
+      </section>
+
+      <section class="admin-table-card">
+        <div class="admin-table-heading">
+          <div><h2>Danh sách lịch hẹn</h2><p id="resultCount">Đang hiển thị 0 lịch hẹn</p></div>
+          <button class="admin-refresh" type="button" id="refreshButton">↻ Làm mới</button>
+        </div>
+
+        <div class="admin-toolbar">
+          <label class="admin-search" for="searchInput">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="Tìm theo số điện thoại hoặc mã lịch hẹn..." autocomplete="off">
+            <button type="button" id="clearSearch" class="clear-search" aria-label="Xóa nội dung tìm kiếm" title="Xóa tìm kiếm">×</button>
+          </label>
+          <label class="sort-control" for="sortOrder">
+            <span>Sắp xếp ngày</span>
+            <select id="sortOrder">
+              <option value="asc">Cũ nhất trước ↑</option>
+              <option value="desc">Mới nhất trước ↓</option>
+            </select>
+          </label>
+          <label class="status-filter" for="statusFilter">
+            <span>Trạng thái</span>
+            <select id="statusFilter">
+              <option value="">Tất cả trạng thái</option>
+              <option value="Chờ xác nhận">Chờ xác nhận</option>
+              <option value="Đã xác nhận">Đã xác nhận</option>
+              <option value="Đã hủy">Đã hủy</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="admin-table-scroll">
+          <table class="appointments-table">
+            <thead>
+              <tr>
+                <th>MÃ LỊCH HẸN</th>
+                <th>HỌ TÊN</th>
+                <th>SỐ ĐIỆN THOẠI</th>
+                <th>KHOA</th>
+                <th>NGÀY GIỜ KHÁM</th>
+                <th>TRẠNG THÁI</th>
+              </tr>
+            </thead>
+            <tbody id="appointmentRows"></tbody>
+          </table>
+        </div>
+
+        <div id="emptyState" class="admin-empty">
+          <div class="admin-empty-icon">▤</div>
+          <h3 id="emptyTitle">Chưa có lịch hẹn nào</h3>
+          <p id="emptyDescription">Lịch hẹn được tạo từ giao diện đặt lịch sẽ xuất hiện tại đây.</p>
+          <a class="btn btn-primary" href="index.html">＋ Đi đến trang đặt lịch</a>
+        </div>
+        <div class="admin-table-footer">
+          <span id="footerCount">0 lịch hẹn</span>
+          <span>Dữ liệu được lưu trong localStorage của trình duyệt</span>
+        </div>
+      </section>
+      <p class="admin-disclaimer">Lưu ý: Đây là giao diện quản lý mô phỏng phục vụ học tập. Dữ liệu chỉ được chia sẻ giữa các trang chạy cùng trình duyệt và cùng địa chỉ website.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark">✚</span><span>Care<span class="brand-accent">Plus</span><small>CHĂM SÓC TẬN TÂM</small></span></a>
+      <p>© 2026 CarePlus. Giao diện mô phỏng phục vụ học tập.</p>
+      <a href="index.html">Trang đặt lịch ↗</a>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
